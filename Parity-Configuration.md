@@ -6,6 +6,8 @@ Parity configuration file is `/etc/parity/config.toml`
 auto_update = "critical"
 # Blockchain and settings will be stored in /mnt/io.parity.ethereum.
 base_path = "/mnt/io.parity.ethereum"
+# Ropsten Test Network
+# chain = "ropsten"
 
 [footprint]
 # Will keep up to 128 MB old state entries.
@@ -63,8 +65,18 @@ disable = true
 ```
 
 Pay attention to the following:
+
 ---
 ```
 base_path = "/mnt/io.parity.ethereum"
 ```
 By default, the base path will be `~/.local/share/io.parity.ethereum`. However, you might need to move it to another location (as above), where your mount point is.
+
+---
+```
+# Ropsten Test Network
+# chain = "ropsten"
+```
+Uncomment this to work on Ropsten network
+
+---
