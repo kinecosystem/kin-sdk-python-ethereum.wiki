@@ -5,6 +5,13 @@
 $ sudo dpkg -i parity_1.8.3_amd64.deb
 ```
 This will install Parity executable as `/usr/bin/parity`
+Check that this is a correct version:
+```bash
+$ parity -v
+Parity
+  version Parity/v1.8.3-beta-b49c44a-20171114/x86_64-linux-gnu/rustc1.21.0
+....
+```
  
 3. Create a [systemd service file](parity-systemd-service-file)
 
