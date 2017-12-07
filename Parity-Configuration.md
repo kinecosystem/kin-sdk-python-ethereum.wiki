@@ -83,6 +83,6 @@ Uncomment this to work on Ropsten network
 ```
 reserved_peers = ["/mnt/io.parity.ethereum/reserved-peers.txt"]
 ```
-You will also need to [configure the reserved peers](reserved-peers-configuration.
+You will also need to [configure the reserved peers](reserved-peers-configuration).
 
-More info on Parity configuration is [here](https://github.com/paritytech/parity/wiki/Configuring-Parity)
+More info on Parity configuration is [here](https://github.com/paritytech/parity/wiki/Configuring-Parity).
