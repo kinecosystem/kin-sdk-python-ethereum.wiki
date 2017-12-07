@@ -26,3 +26,8 @@ $ sudo systemctl start parity
 ```bash
 $ journalctl -f -u parity
 ```
+
+7. As you add more nodes, you will need to [add them to your reserved peers list](Reserved-Peers-Configuration) and restart the service:
+```bash
+$ sudo servicectl restart parity
+```
