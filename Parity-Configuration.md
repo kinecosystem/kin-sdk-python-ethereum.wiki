@@ -80,3 +80,8 @@ By default, the base path will be `~/.local/share/io.parity.ethereum`. However, 
 Uncomment this to work on Ropsten network
 
 ---
+```
+reserved_peers = ["/mnt/io.parity.ethereum/reserved-peers.txt"]
+```
+You will need to [configure the reserved peers](reserved-peers-configuration) here.
+
