@@ -1,2 +1,2 @@
-## [Installing and configuring Parity Node](parity-config)
+## [Installing and configuring Parity Node](Parity-Node-Installation)
 
