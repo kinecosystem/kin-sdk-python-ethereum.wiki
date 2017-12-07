@@ -61,3 +61,10 @@ disable = true
 # You won't be able to access any web Dapps.
 disable = true
 ```
+
+Pay attention to the following:
+---
+```
+base_path = "/mnt/io.parity.ethereum"
+```
+By default, the base path will be `~/.local/share/io.parity.ethereum`. However, you might need to move it to another location (as above), where your mount point is.
