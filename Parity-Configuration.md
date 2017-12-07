@@ -90,7 +90,8 @@ You will also need to [configure the reserved peers](reserved-peers-configuratio
 # Only selected APIs will be exposed over this interface.
 apis = ["web3", "eth", "net", "parity"]
 ```
-Beware not to expose other APIs that can be exploited.
+*Beware not to expose other APIs that can be exploited.*
+
 
 
 **More info on Parity configuration is [here](https://github.com/paritytech/parity/wiki/Configuring-Parity).**
