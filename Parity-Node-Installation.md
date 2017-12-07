@@ -30,3 +30,13 @@ $ journalctl -f -u parity
 ```bash
 $ sudo servicectl restart parity
 ```
+
+8. Check the node status:
+```bash
+$ curl -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","method":"eth_syncing","params":[],"id":1}' http://<node IP>:8545
+```
+If the node is still syncing, you will see something like the following:
+`{"jsonrpc":"2.0","result":{"currentBlock":"0x402b67","highestBlock":"0x479203","startingBlock":"0x0","warpChunksAmount":null,"warpChunksProcessed":null},"id":1}`
+
+If the node is synced, the result will be:
+`{"jsonrpc":"2.0","result": false}`
