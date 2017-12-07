@@ -9,3 +9,13 @@ This will install Parity executable as `/usr/bin/parity`
 3. Create a [systemd service file](parity-systemd-service-file)
 
 4. Create a [configuration file](parity-configuration)
+
+5. Start the node:
+```bash
+$ sudo systemctl start parity
+```
+
+6. Check the node logs:
+```bash
+$ journalctl -f -u parity
+```
