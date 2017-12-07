@@ -92,6 +92,16 @@ apis = ["web3", "eth", "net", "parity"]
 ```
 *Beware not to expose other APIs that can be exploited.*
 
-
+---
+```
+[mining]
+# Prepare a block to seal even when there are no miners connected.
+force_sealing = true
+# New pending block will be created for all transactions (both local and external).
+reseal_on_txs = "all"
+# New pending block will be created only once per 10 milliseconds.
+reseal_min_period = 10
+```
+Though we are not mining, this makes sure the node will execute all transactions right when they are received, so transactions in `pending` status will appear almost immediately.
 
 **More info on Parity configuration is [here](https://github.com/paritytech/parity/wiki/Configuring-Parity).**
