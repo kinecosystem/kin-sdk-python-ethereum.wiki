@@ -4,8 +4,7 @@
 ```bash
 $ sudo dpkg -i parity_1.8.3_amd64.deb
 ```
-This will install Parity executable as `/usr/bin/parity`
-Check that this is a correct version:
+This will install Parity executable as `/usr/bin/parity`. Check that this is the correct version:
 ```bash
 $ parity -v
 Parity
