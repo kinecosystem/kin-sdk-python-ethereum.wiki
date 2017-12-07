@@ -1,4 +1,3 @@
-## Parity systemd file
 
 Put the following in `/etc/systemd/system/parity.service`:
 
