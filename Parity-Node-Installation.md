@@ -1,0 +1,7 @@
+1. Grab [the latest release](https://github.com/paritytech/parity/releases) for your platform. The SDK was tested with [Parity 1.8.3-beta for Linux x86_64](https://parity-downloads-mirror.parity.io/v1.8.3/x86_64-unknown-linux-gnu/parity_1.8.3_amd64.deb)
+2. Install the release:
+```bash
+$ sudo dpkg -i parity_1.8.3_amd64.deb
+```
+This will install Parity executable as `/usr/bin/parity`
+3. Create a [systemd service file](parity systemd service file)
