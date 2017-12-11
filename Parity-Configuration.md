@@ -23,7 +23,7 @@ disable = true
 # Parity will maintain at most 100 peers.
 max_peers = 100
 # Specify a path to a file with peers' enodes to be always connected to.
-reserved_peers = ["/mnt/io.parity.ethereum/reserved-peers.txt"]
+reserved_peers = "/mnt/io.parity.ethereum/reserved-peers.txt"
 # Disable serving light peers.
 no_serve_light = true
 
