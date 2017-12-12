@@ -81,7 +81,7 @@ Uncomment this to work on Ropsten network
 
 ---
 ```
-reserved_peers = ["/mnt/io.parity.ethereum/reserved-peers.txt"]
+reserved_peers = "/mnt/io.parity.ethereum/reserved-peers.txt"
 ```
 You will also need to [configure the reserved peers](reserved-peers-configuration).
 
