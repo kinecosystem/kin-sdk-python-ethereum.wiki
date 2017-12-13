@@ -14,6 +14,8 @@ base_path = "/mnt/io.parity.ethereum"
 pruning_memory = 128
 # Number of threads will vary dependning on the workload. Not guaranteed to be faster.
 scale_verifiers = true
+# Set total amount of discretionary memory to use for the entire system, overrides other cache and queue options
+cache_size = 1024
 
 [ui]
 # You will need to unlock accounts manually if Wallet is disabled.
@@ -34,6 +36,11 @@ interface = "0.0.0.0"
 cors = "*"
 # Only selected APIs will be exposed over this interface.
 apis = ["web3", "eth", "net", "parity"]
+# Enable multiple threads handling incoming connections for HTTP JSON-RPC server
+server_threads = 10
+# Turn on additional processing threads in all RPC servers. 
+# Setting this to non-zero value allows parallel cpu-heavy queries execution
+processing_threads = 10
 
 [mining]
 # Prepare a block to seal even when there are no miners connected.
@@ -42,6 +49,11 @@ force_sealing = true
 reseal_on_txs = "all"
 # New pending block will be created only once per 10 milliseconds.
 reseal_min_period = 10
+# Maximum amount of memory that can be used by the transaction queue. 
+# Setting this parameter to 0 disables limiting
+tx_queue_mem_limit = 0
+# Maximum amount of transactions in the queue (waiting to be included in next block)
+tx_queue_size = 16384
 
 [websockets]
 # UI won't work and WebSockets server will be not available.
