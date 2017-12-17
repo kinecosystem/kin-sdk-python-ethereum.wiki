@@ -46,7 +46,7 @@ http {
 		    end
 		}
 
-	        # Proxy to parity note
+	        # Proxy to parity node
 	        proxy_pass http://parity;
 
 	        # proxy config
