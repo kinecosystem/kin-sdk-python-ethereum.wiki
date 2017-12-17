@@ -1,0 +1,68 @@
+Put the following into `/usr/local/openresty/nginx/conf/nginx.conf`:
+
+```lua
+worker_processes auto;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    # https://t37.net/nginx-optimization-understanding-sendfile-tcp_nodelay-and-tcp_nopush.html
+    sendfile        on;
+    tcp_nopush      on;
+    tcp_nodelay     on;
+
+    keepalive_timeout   65;
+    keepalive_requests  100000;
+
+    upstream parity {
+        server localhost:8545;
+        keepalive 10; # connection pool
+    }
+
+    server {
+        listen 80 default_server;
+        listen [::]:80 default_server ipv6only=on;
+
+	location / {
+	        #auth_basic "Restricted access to this site";
+	        #auth_basic_user_file /etc/nginx/protected.htpasswd;
+
+		access_by_lua_block {
+		    -- SET GAS PRICE HERE
+		    local gas_price = 20 * 10^9
+
+		    local gas_price_hex = string.format("%x", gas_price)
+		    ngx.req.read_body()
+		    local m = ngx.re.match(ngx.var.request_body, "eth_gasPrice")
+		    if m then
+			local m1 = ngx.re.match(ngx.var.request_body, "\"id\":(\\d+)")
+			local id = m1[1]
+			local response = string.format('{"jsonrpc":"2.0","result":"0x%x","id":%d}', gas_price, id)
+			ngx.say(response)
+		        return
+		    end
+		}
+
+	        # Proxy to parity note
+	        proxy_pass http://parity;
+
+	        # proxy config
+                proxy_redirect          off;
+                proxy_buffering         off;
+
+                # make sure http keepalives are enabled for upstream connections
+                proxy_http_version      1.1;
+                proxy_set_header        Connection "";
+	}
+
+        error_page 500 502 503 504  /50x.html;
+        location = /50x.html {
+            root   html;
+        }
+
+    }
+
+}
+```
