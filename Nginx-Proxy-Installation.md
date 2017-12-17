@@ -8,7 +8,7 @@ $ sudo add-apt-repository -y "deb http://openresty.org/package/ubuntu $(lsb_rele
 $ sudo apt-get update
 $ sudo apt-get install --no-install-recommends openresty
 ```
-Openresty is now installed on `/usr/local/openresty`
+Openresty is now installed in `/usr/local/openresty`
 
 2. Create a [systemd service file](nginx-systemd-service-file)
 
