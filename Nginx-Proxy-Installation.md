@@ -8,3 +8,23 @@ $ sudo add-apt-repository -y "deb http://openresty.org/package/ubuntu $(lsb_rele
 $ sudo apt-get update
 $ sudo apt-get install --no-install-recommends openresty
 ```
+Openresty is now installed on `/usr/local/openresty`
+
+2. Create a [systemd service file](nginx-systemd-service-file)
+
+3. Create an [NGINX configuration file](nginx-configuration)
+
+4. Enable the service to start on boot:
+```
+systemctl enable nginx.service
+```
+
+6. Start the service:
+```
+$ sudo systemctl start nginx
+```
+
+7. Check the logs:
+```
+$ journalctl -f -u nginx
+```
