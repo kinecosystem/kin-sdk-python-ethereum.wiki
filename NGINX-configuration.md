@@ -57,13 +57,6 @@ http {
                 proxy_http_version      1.1;
                 proxy_set_header        Connection "";
 	}
-
-        error_page 500 502 503 504  /50x.html;
-        location = /50x.html {
-            root   html;
-        }
-
     }
-
 }
 ```
