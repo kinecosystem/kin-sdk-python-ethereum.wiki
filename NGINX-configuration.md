@@ -40,6 +40,7 @@ http {
 			local m1 = ngx.re.match(ngx.var.request_body, "\"id\":(\\d+)")
 			local id = m1[1]
 			local response = string.format('{"jsonrpc":"2.0","result":"0x%x","id":%d}', gas_price, id)
+                        ngx.header["content-type"] = "application/json"
 			ngx.say(response)
 		        return
 		    end
