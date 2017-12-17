@@ -23,3 +23,8 @@ KillSignal=SIGHUP
 [Install]
 WantedBy=default.target
 ```
+
+Enable the service on boot:
+```
+systemctl enable parity.service
+```
