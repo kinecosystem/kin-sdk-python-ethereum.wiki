@@ -25,6 +25,17 @@ http {
         listen 80 default_server;
         listen [::]:80 default_server ipv6only=on;
 
+        location /status {
+            proxy_pass              http://parity/;
+            proxy_method            POST;
+            proxy_http_version      1.1;
+            proxy_set_header        Content-Type "application/json";
+            proxy_set_header        Content-Length 60;
+            proxy_set_body          "{\"jsonrpc\":\"2.0\",\"method\":\"eth_syncing\",\"params\":[],\"id\":73}";
+            proxy_redirect          off;
+            proxy_buffering         off;
+        }
+
 	location / {
 	        #auth_basic "Restricted access to this site";
 	        #auth_basic_user_file /etc/nginx/protected.htpasswd;
