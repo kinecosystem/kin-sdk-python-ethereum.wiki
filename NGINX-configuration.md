@@ -3,6 +3,12 @@ The NGINX configuration below was created for the following purposes:
 - creating a status handler that can be accessed using GET (Parity only handles POST)
 - better connection management by using keepalives and upstream connection pool
 
+### Custom Gas Price
+Gas price request from the client is hijacked and a custom value is returned instead. To change the returned value, look for `-- SET GAS PRICE HERE` in the config below.
+
+### Status Handler
+A synthetic GET `/status` handler was created, that is proxied as `eth_syncing` request to Parity.
+
 Put the following into `/usr/local/openresty/nginx/conf/nginx.conf`:
 
 ```lua
