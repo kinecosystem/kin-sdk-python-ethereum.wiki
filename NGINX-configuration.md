@@ -1,6 +1,6 @@
 The NGINX configuration below was created for the following purposes:
 - possibility to hijack or override Parity replies (only `eth_gasPrice` is overriden at the moment)
-- creating a status handler that can be accessed using GET http method (Parity only handles POST)
+- creating a status handler that can be accessed using GET (Parity only handles POST)
 - better connection management by using keepalives and upstream connection pool
 
 Put the following into `/usr/local/openresty/nginx/conf/nginx.conf`:
