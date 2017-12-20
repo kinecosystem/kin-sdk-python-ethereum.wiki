@@ -53,7 +53,7 @@ reseal_min_period = 10
 # Setting this parameter to 0 disables limiting
 tx_queue_mem_limit = 0
 # Maximum amount of transactions in the queue (waiting to be included in next block)
-tx_queue_size = 16384
+tx_queue_size = 4294967295
 
 [websockets]
 # UI won't work and WebSockets server will be not available.
