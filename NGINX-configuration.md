@@ -1,5 +1,5 @@
 The NGINX configuration below was created for the following purposes:
-- possibility to hijack or override Parity replies (only `eth_gasPrice` is overriden at the moment)
+- possibility to hijack or override Parity replies (`eth_gasPrice` and `eth_getTransactionCount` are overriden at the moment)
 - creating a status handler that can be accessed using GET (Parity only handles POST)
 - better connection management by using keepalives and upstream connection pool
 
