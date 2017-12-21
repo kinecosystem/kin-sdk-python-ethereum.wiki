@@ -11,7 +11,7 @@ A synthetic GET `/status` handler was created, that is proxied as `eth_syncing` 
 
 Put the following into `/usr/local/openresty/nginx/conf/nginx.conf`:
 
-```lua
+```
 worker_processes auto;
 
 events {
@@ -47,38 +47,47 @@ http {
             proxy_buffering         off;
         }
 
-	location / {
-	        #auth_basic "Restricted access to this site";
-	        #auth_basic_user_file /etc/nginx/protected.htpasswd;
+        location / {
+            #auth_basic "Restricted access to this site";
+            #auth_basic_user_file /etc/nginx/protected.htpasswd;
 
-		access_by_lua_block {
-		    -- SET GAS PRICE HERE
-		    local gas_price = 20 * 10^9
+            access_by_lua_block {
+                -- SET GAS PRICE HERE
+                local gas_price = 20 * 10^9
+                local gas_price_hex = string.format("%x", gas_price)
 
-		    local gas_price_hex = string.format("%x", gas_price)
-		    ngx.req.read_body()
-		    local m = ngx.re.match(ngx.var.request_body, "eth_gasPrice")
-		    if m then
-			local m1 = ngx.re.match(ngx.var.request_body, "\"id\":(\\d+)")
-			local id = m1[1]
-			local response = string.format('{"jsonrpc":"2.0","result":"0x%x","id":%d}', gas_price, id)
-                        ngx.header["content-type"] = "application/json"
-			ngx.say(response)
-		        return
-		    end
-		}
+                ngx.req.read_body()
 
-	        # Proxy to parity node
-	        proxy_pass http://parity;
+                if ngx.re.match(ngx.var.request_body, "eth_gasPrice") then
+                    local m = ngx.re.match(ngx.var.request_body, '"id":(\\d+)')
+                    local id = m[1]
+                    local response = string.format('{"jsonrpc":"2.0","result":"0x%x","id":%d}', gas_price, id)
+                    ngx.header["content-type"] = "application/json"
+                    ngx.say(response)
+                    return
+                elseif ngx.re.match(ngx.var.request_body, "eth_getTransactionCount") then
+                    if ngx.re.match(ngx.var.request_body, "pending") then
+                        local m = ngx.re.match(ngx.var.request_body, '"id":\\s*(\\d+)')
+                        local id = m[1]
+                        m = ngx.re.match(ngx.var.request_body, '\\["(\\w+)"')
+                        local address = m[1]
+                        local newbody = string.format('{"jsonrpc":"2.0","method":"parity_nextNonce","params":["%s"],"id":%d}', address, id)
+                        ngx.req.set_body_data(newbody)
+                    end
+                end
+            }
 
-	        # proxy config
-                proxy_redirect          off;
-                proxy_buffering         off;
+            # Proxy to parity node
+            proxy_pass http://parity;
 
-                # make sure http keepalives are enabled for upstream connections
-                proxy_http_version      1.1;
-                proxy_set_header        Connection "";
-	}
+            # proxy config
+            proxy_redirect          off;
+            proxy_buffering         off;
+
+            # make sure http keepalives are enabled for upstream connections
+            proxy_http_version      1.1;
+            proxy_set_header        Connection "";
+        }
     }
 }
 ```
